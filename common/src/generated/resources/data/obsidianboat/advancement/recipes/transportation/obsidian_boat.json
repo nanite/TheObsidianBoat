@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "obsidianboat:obsidian_boat"
+        "recipes": "obsidianboat:obsidian_boat"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
