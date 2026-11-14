@@ -1,7 +1,10 @@
 {
   "pack": {
     "description": "obsidianboat",
-    "max_format": 101,
-    "min_format": 101
+    "max_format": 107,
+    "min_format": [
+      107,
+      1
+    ]
   }
 }

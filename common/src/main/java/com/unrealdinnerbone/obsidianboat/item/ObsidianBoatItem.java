@@ -67,7 +67,7 @@ public class ObsidianBoatItem extends Item {
                         }
                         BlockState state = level.getBlockState(BlockPos.containing(hitResult.getLocation()));
                         if(state.is(Blocks.WATER) && player instanceof ServerPlayer serverplayer) {
-                            OBRegistry.BOAT_TRIGGER.entryValue().trigger(serverplayer);
+                            OBRegistry.BOAT_TRIGGER.getEntry().get().trigger(serverplayer);
                         }
                     }
                     player.awardStat(Stats.ITEM_USED.get(this));

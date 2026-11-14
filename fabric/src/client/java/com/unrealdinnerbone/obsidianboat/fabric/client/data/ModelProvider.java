@@ -15,7 +15,7 @@ public class ModelProvider extends FabricModelProvider {
 
     @Override
     public void generateItemModels(ItemModelGenerators itemModelGenerators) {
-        itemModelGenerators.generateFlatItem(OBRegistry.BOAT_ITEM.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(OBRegistry.BOAT_ITEM.getEntry().get(), ModelTemplates.FLAT_ITEM);
     }
 
     @Override

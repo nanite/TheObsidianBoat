@@ -27,8 +27,8 @@ public class AdvancementProvider extends FabricAdvancementProvider {
 
             consumer.accept(Advancement.Builder.advancement()
                     .parent(IDUtils.id("minecraft", "story/root"))
-                    .display(OBRegistry.BOAT_ITEM.get(), getTranslation("title"), getTranslation("description"), null, AdvancementType.TASK, true, true, true)
-                    .addCriterion("placed_boat", OBRegistry.BOAT_TRIGGER.entryValue().createCriterion(new BoatTrigger.Instance(Optional.empty())))
+                    .display(OBRegistry.BOAT_ITEM.getEntry().get(), getTranslation("title"), getTranslation("description"), null, AdvancementType.TASK, true, true, true)
+                    .addCriterion("placed_boat", OBRegistry.BOAT_TRIGGER.getEntry().get().createCriterion(new BoatTrigger.Instance(Optional.empty())))
                     .build(ObsidianBoat.id( ObsidianBoat.MOD_ID)));
 
     }

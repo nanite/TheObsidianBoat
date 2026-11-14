@@ -11,7 +11,7 @@ public class ObsidianBoatFabricClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        EntityRenderers.register(OBRegistry.ENTITY_TYPE.entryValue(), ObsidianBoatRender::new);
+        EntityRenderers.register(OBRegistry.ENTITY_TYPE.getEntry().get(), ObsidianBoatRender::new);
         ModelLayerRegistry.registerModelLayer(ObsidianBoatRender.LOCATION, BoatModel::createBoatModel);
 //        EntityRendererRegistry.register(OBRegistry.ENTITY_TYPE.get(), ObsidianBoatRender::new);
 //        EntityModelLayerRegistry.registerModelLayer(ObsidianBoatRender.LOCATION, BoatModel::createBodyModel);

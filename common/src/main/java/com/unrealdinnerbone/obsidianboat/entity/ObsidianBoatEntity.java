@@ -17,12 +17,12 @@ import net.minecraft.world.phys.Vec3;
 public class ObsidianBoatEntity extends Boat {
 
     public ObsidianBoatEntity(EntityType<? extends Boat> entityType, Level level) {
-        super(entityType, level, () -> OBRegistry.BOAT_ITEM.get());
+        super(entityType, level, () -> OBRegistry.BOAT_ITEM.getEntry().get());
         this.blocksBuilding = true;
     }
 
     public ObsidianBoatEntity(Level world, double x, double y, double z) {
-        this(OBRegistry.ENTITY_TYPE.entryValue(), world);
+        this(OBRegistry.ENTITY_TYPE.getEntry().get(), world);
         this.setPos(x, y, z);
         this.setDeltaMovement(Vec3.ZERO);
         this.xo = x;
@@ -35,7 +35,8 @@ public class ObsidianBoatEntity extends Boat {
     }
 
     public ObsidianBoatEntity(Level worldIn) {
-        this(OBRegistry.ENTITY_TYPE.entryValue(), worldIn);
+        // Solve this api issue
+        this(OBRegistry.ENTITY_TYPE.getEntry().get(), worldIn);
     }
 
     @Override

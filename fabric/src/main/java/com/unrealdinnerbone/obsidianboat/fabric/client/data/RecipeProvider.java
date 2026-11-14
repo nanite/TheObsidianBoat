@@ -25,7 +25,7 @@ public class RecipeProvider extends FabricRecipeProvider {
         return new net.minecraft.data.recipes.RecipeProvider(registries, output) {
             @Override
             public void buildRecipes() {
-                ShapedRecipeBuilder.shaped(registries.lookupOrThrow(Registries.ITEM), RecipeCategory.TRANSPORTATION, OBRegistry.BOAT_ITEM.get(), 1)
+                ShapedRecipeBuilder.shaped(registries.lookupOrThrow(Registries.ITEM), RecipeCategory.TRANSPORTATION, OBRegistry.BOAT_ITEM.getEntry().get(), 1)
                         .pattern("O O")
                         .pattern("OOO")
                 .unlockedBy("has_obsidian", has(Blocks.OBSIDIAN))

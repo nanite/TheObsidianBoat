@@ -15,8 +15,8 @@ public class LangProvider extends FabricLanguageProvider {
 
     @Override
     public void generateTranslations(HolderLookup.Provider registryLookup, TranslationBuilder translationBuilder) {
-        translationBuilder.add(OBRegistry.BOAT_ITEM.get(), "Obsidian Boat");
-        translationBuilder.add(OBRegistry.ENTITY_TYPE.get(), "Obsidian Boat");
+        translationBuilder.add(OBRegistry.BOAT_ITEM.getEntry().get(), "Obsidian Boat");
+        translationBuilder.add(OBRegistry.ENTITY_TYPE.getEntry().get(), "Obsidian Boat");
         translationBuilder.add("advancements.obsidianboat.root.description", "Did you really think that would work?");
         translationBuilder.add("advancements.obsidianboat.root.title", "What ever sinks your boat");
     }

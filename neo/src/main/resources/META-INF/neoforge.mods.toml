@@ -5,7 +5,6 @@ license="All Rights Reserved unless stated otherwise. Distribution permission is
 modId="obsidianboat"
 version="${mod_version}"
 displayName="Obsidian Boat"
-logoFile="logo.png"
 authors="UnRealDinnerbone"
 description='''
 Adds an Obsidian Boat that works on lava

@@ -10,8 +10,9 @@ import com.unrealdinnerbone.trenzalore.api.registry.ItemRegistryObjects;
 import com.unrealdinnerbone.trenzalore.api.registry.Regeneration;
 import com.unrealdinnerbone.trenzalore.api.registry.RegistryEntry;
 import com.unrealdinnerbone.trenzalore.api.registry.RegistryObjects;
+import com.unrealdinnerbone.trenzalore.api.registry.TypedRegistryEntry;
 import com.unrealdinnerbone.trenzalore.lib.CreativeTabs;
-import net.minecraft.advancements.CriterionTrigger;
+import net.minecraft.advancements.triggers.CriterionTrigger;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
@@ -30,9 +31,9 @@ public class OBRegistry implements IRegistry {
 
     public static final RegistryEntry.ItemEntry<ObsidianBoatItem> BOAT_ITEM = ITEMS.register("obsidian_boat", ObsidianBoatItem::new, properties -> properties);
 
-    public static final RegistryEntry<CriterionTrigger<?>, BoatTrigger> BOAT_TRIGGER = TRIGGERS.register("boat_in_water", BoatTrigger::new);
+    public static final TypedRegistryEntry<CriterionTrigger<?>, BoatTrigger> BOAT_TRIGGER = TRIGGERS.register("boat_in_water", BoatTrigger::new);
 
-    public static final RegistryEntry<EntityType<?>, EntityType<ObsidianBoatEntity>> ENTITY_TYPE = ENTITY_TYPES.register("obsidian_boat", () ->
+    public static final TypedRegistryEntry<EntityType<?>, EntityType<? extends ObsidianBoatEntity>> ENTITY_TYPE = ENTITY_TYPES.register("obsidian_boat", () ->
             EntityType.Builder.of((EntityType.EntityFactory<ObsidianBoatEntity>) ObsidianBoatEntity::new, MobCategory.MISC)
                     .sized(1.375F, 0.5625F)
                     .clientTrackingRange(10)
@@ -42,7 +43,7 @@ public class OBRegistry implements IRegistry {
 
     @Override
     public void afterRegistered(ICreativeTabRegister creativeTabRegister) {
-        creativeTabRegister.addItemToCreativeTab(CreativeTabs.TOOLS_AND_UTILITIES, BOAT_ITEM);
+        creativeTabRegister.addItemToCreativeTab(CreativeTabs.TOOLS_AND_UTILITIES, () -> BOAT_ITEM.getEntry().get());
     }
 
     @Override

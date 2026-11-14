@@ -14,7 +14,7 @@ public class OBClientNeo
         eventBus.addListener(OBClientNeo::doClientStuffTwo);
     }
     public static void doClientStuff(final EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(OBRegistry.ENTITY_TYPE.entryValue(), ObsidianBoatRender::new);
+        event.registerEntityRenderer(OBRegistry.ENTITY_TYPE.getEntry().get(), ObsidianBoatRender::new);
     }
 
     public static void doClientStuffTwo(final EntityRenderersEvent.RegisterLayerDefinitions event) {
