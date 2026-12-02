@@ -16,3 +16,6 @@ required = true
 versionRange = "[${trenzalore_version},)"
 ordering = "NONE"
 side = "BOTH"
+
+[[mixins]]
+config = "obsidianboat.mixins.json"
