@@ -133,7 +133,7 @@ public class ObsidianBoatEntity extends Boat {
     }
 
     @Override
-    protected void checkFallDamage(double p_38307_, boolean p_38308_, BlockState p_38309_, BlockPos p_38310_) {
+    protected void checkFallDamage(boolean onGround, BlockState onState, BlockPos pos) {
         this.lastYd = this.getDeltaMovement().y;
     }
 

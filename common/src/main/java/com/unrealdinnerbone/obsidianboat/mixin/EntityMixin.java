@@ -27,6 +27,13 @@ public abstract class EntityMixin {
         }
     }
 
+    @Inject(method = "fireImmune", at = @At("HEAD"), cancellable = true)
+    public void isFireImmune(CallbackInfoReturnable<Boolean> callbackInfo) {
+        if(BoatUtil.isImmune(getSelf())) {
+            callbackInfo.setReturnValue(true);
+        }
+    }
+
     @Unique
     private Entity getSelf() {
         return (Entity) (Object) this;

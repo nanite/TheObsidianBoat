@@ -5,7 +5,6 @@ import com.unrealdinnerbone.obsidianboat.entity.ObsidianBoatEntity;
 import com.unrealdinnerbone.obsidianboat.item.ObsidianBoatItem;
 import com.unrealdinnerbone.trenzalore.api.platform.services.ICreativeTabRegister;
 import com.unrealdinnerbone.trenzalore.api.platform.services.IRegistry;
-import com.unrealdinnerbone.trenzalore.api.registry.AbstractRegistryObjects;
 import com.unrealdinnerbone.trenzalore.api.registry.ItemRegistryObjects;
 import com.unrealdinnerbone.trenzalore.api.registry.Regeneration;
 import com.unrealdinnerbone.trenzalore.api.registry.RegistryEntry;
@@ -13,6 +12,7 @@ import com.unrealdinnerbone.trenzalore.api.registry.RegistryObjects;
 import com.unrealdinnerbone.trenzalore.api.registry.TypedRegistryEntry;
 import com.unrealdinnerbone.trenzalore.lib.CreativeTabs;
 import net.minecraft.advancements.triggers.CriterionTrigger;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
@@ -25,9 +25,9 @@ import java.util.List;
 public class OBRegistry implements IRegistry {
 
     private static final ItemRegistryObjects ITEMS = Regeneration.createItemRegistry(ObsidianBoat.MOD_ID);
-    private static final RegistryObjects<EntityType<?>> ENTITY_TYPES = Regeneration.create(ObsidianBoat.MOD_ID, Registries.ENTITY_TYPE);
+    private static final RegistryObjects<EntityType<?>> ENTITY_TYPES = Regeneration.of(ObsidianBoat.MOD_ID, BuiltInRegistries.ENTITY_TYPE);
 
-    private static final RegistryObjects<CriterionTrigger<?>> TRIGGERS = Regeneration.create(ObsidianBoat.MOD_ID, Registries.TRIGGER_TYPE);
+    private static final RegistryObjects<CriterionTrigger<?>> TRIGGERS = Regeneration.of(ObsidianBoat.MOD_ID, BuiltInRegistries.TRIGGER_TYPES);
 
     public static final RegistryEntry.ItemEntry<ObsidianBoatItem> BOAT_ITEM = ITEMS.register("obsidian_boat", ObsidianBoatItem::new, properties -> properties);
 
@@ -47,7 +47,7 @@ public class OBRegistry implements IRegistry {
     }
 
     @Override
-    public List<AbstractRegistryObjects<?>> getRegistryObjects() {
+    public List<RegistryObjects<?>> getRegistryObjects() {
         return List.of(ITEMS, ENTITY_TYPES, TRIGGERS);
     }
 
