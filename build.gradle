@@ -45,6 +45,9 @@ publishMods {
         minecraftVersions.add("${minecraft_version}")
         client = true
         server = true
+        requires {
+            slug = "trenzalore"
+        }
     }
 
     curseforge("curseforgeFabric") {
